@@ -1,0 +1,79 @@
+CREATE DATABASE library_db;
+
+USE library_db;
+
+CREATE Table students(
+    student_id int PRIMARY KEY,
+    student_name VARCHAR(50),
+    course VARCHAR(50)
+);
+
+CREATE Table books(
+    book_id INT PRIMARY key,
+    book_name VARCHAR(50),
+    author_name VARCHAR(50)
+);
+
+CREATE Table issued_books(
+    issued_id int PRIMARY key,
+    student_id int,
+    book_id int,
+    issue_date DATE,
+    Foreign Key (student_id) REFERENCES students(student_id),
+    Foreign Key (book_id) REFERENCES books(book_id)
+);
+
+
+INSERT into students VALUES
+(1,"Rahul","BCA"),
+(2,"Aman","BBA"),
+(3,"Priya","BCom");
+
+INSERT into books VALUES
+(101,"SQL basics","john"),
+(102,"python guide","alex"),
+(103,"data analysis","smith");
+
+INSERT into issued_books VALUES
+(1,1,101,'2026-05-01'),
+(2,2,103,'2026-05-03');
+
+SELECT * FROM students;
+
+SELECT students.student_name,
+       books.book_name
+FROM issued_books
+JOIN students
+ON issued_books.student_id = students.student_id
+JOIN books
+ON issued_books.book_id = books.book_id;
+
+
+
+
+SELECT count(*)FROM books;
+
+SELECT count(*)FROM issued_books;
+
+SELECT student_id,count(book_id) as total_books 
+FROM issued_books
+GROUP by student_id; 
+
+SELECT  * FROM books
+order by book_name;
+
+SELECT * FROM students
+WHERE course='BCA';
+
+SELECT DISTINCT book_id
+FROM issued_books;
+
+SELECT course , COUNT(*)as total_students
+from students
+group by course;
+
+SELECT issue_date,count(*) AS
+total_issues
+FROM issued_books
+GROUP BY issue_date;
+
